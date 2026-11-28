@@ -101,6 +101,7 @@ for k, v in pairs({
 	["Plain"] = "Gewoon",
 	["Mouse over a frame + key 1 to 5"] = "Muis op een frame + toets 1 tot 5",
 	["Drag a spell from your spellbook here."] = "Sleep hier een spell uit je spellboek naartoe.",
+	["Ctrl + Shift + click on a frame: select (left) or the menu (right)."] = "Ctrl + Shift + klik op een kader: selecteren (links) of het menu (rechts).",
 	["Right-click: empty. Shift + right-click: target. Ctrl + right-click: Blizzard's menu."] = "Rechtsklik: leegmaken. Shift + rechtsklik: selecteren. Ctrl + rechtsklik: Blizzards menu.",
 	["Raid marks (skull, star, ...)"] = "Raid-markeringen (schedel, ster, ...)",
 	["Main tank, main assist and marks: set them in Blizzard's menu on a frame (a click set to Menu, e.g. Ctrl + right-click in the click editor). They show here and on everyone's Blizzard frames."] = "Main tank, main assist en markeringen: zet je via Blizzards menu op een frame (een klik op Menu, bv. Ctrl + rechtsklik in de klikken-editor). Ze verschijnen hier en bij iedereen op Blizzards frames.",

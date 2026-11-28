@@ -308,7 +308,8 @@ function E:Build()
 	self.note:SetWidth(w - PAD * 2)
 	self.note:SetJustifyH("LEFT")
 	self.note:SetTextColor(unpack(S.colors.muted))
-	self.note:SetText(L["Drag spells from your spellbook onto the slots: heals, buffs, dispels, anything that targets a friend."])
+	self.note:SetText(L["Drag spells from your spellbook onto the slots: heals, buffs, dispels, anything that targets a friend."]
+		.. "\n" .. L["Ctrl + Shift + click on a frame: select (left) or the menu (right)."])
 	self.status = S:Font(f, 11)
 	self.status:SetWidth(w - PAD * 2)
 	self.status:SetJustifyH("LEFT")
@@ -362,7 +363,7 @@ function E:LayoutHover()
 	y = y - rows * (SLOT - 16 + GAP) - PAD + GAP
 	self.note:ClearAllPoints()
 	self.note:SetPoint("TOPLEFT", PAD, y)
-	y = y - 30
+	y = y - math.max(30, (self.note:GetStringHeight() or 0) + 8)
 	self.status:ClearAllPoints()
 	self.status:SetPoint("TOPLEFT", PAD, y)
 	f:SetSize(w, -y + 36)

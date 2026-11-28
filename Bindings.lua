@@ -11,6 +11,9 @@ local B = HoA:NewModule("Bindings")
 
 B.BUTTONS = { { 1, "Left" }, { 2, "Right" }, { 3, "Middle" } }
 B.MODS = { { "", "" }, { "shift-", "Shift" }, { "ctrl-", "Ctrl" }, { "alt-", "Alt" } }
+-- Ctrl + Shift + click is never a spell: left selects, right opens Blizzard's
+-- menu (the secure template names the modifiers in the order alt-ctrl-shift-)
+B.SELECT = { ["ctrl-shift-type1"] = "target", ["ctrl-shift-type2"] = "togglemenu" }
 -- hover keys: mouse over a frame and press one of these (only while hovering)
 B.HOVER_KEYS = { "1", "2", "3", "4", "5" }
 
@@ -428,6 +431,8 @@ function B:Apply(button)
 			button:SetAttribute(m[1] .. "spell" .. b[1], spell)
 		end
 	end
+	-- Ctrl + Shift: always select (left) and Blizzard's menu (right), whatever the clicks cast
+	for attr, value in pairs(self.SELECT) do button:SetAttribute(attr, value) end
 	-- hover keys press a virtual button "hoverN" on the frame under the mouse;
 	-- first clear what another plate left behind
 	for i = 1, self.MAX_HOVER do
@@ -466,6 +471,9 @@ function B:Snippet()
 				if type(spell) == "string" then lines[#lines + 1] = ("self:SetAttribute(%q, %q)"):format(m[1] .. "spell" .. b[1], spell) end
 			end
 		end
+	end
+	for attr, value in pairs(self.SELECT) do
+		lines[#lines + 1] = ("self:SetAttribute(%q, %q)"):format(attr, value)
 	end
 	for _, s in ipairs(self:HoverSlots()) do
 		local kind, spell = self:Resolve(s.name)
