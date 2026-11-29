@@ -119,7 +119,6 @@ for k, v in pairs({
 	["Naga: 12 keys (3 wide, 4 high)"] = "Naga: 12 toetsen (3 breed, 4 hoog)",
 	["Naga: 6 keys (2 wide, 3 high)"] = "Naga: 6 toetsen (2 breed, 3 hoog)",
 	["Naga: 2 keys (mouse 4 and 5)"] = "Naga: 2 toetsen (muis 4 en 5)",
-	["Tartarus: 19 keys"] = "Tartarus: 19 toetsen",
 	["Learned (Razers of Azeroth)"] = "Aangeleerd (Razers of Azeroth)",
 	["Razer keys"] = "Razer-toetsen",
 	["None: keys 1 to 5"] = "Geen: toetsen 1 tot 5",

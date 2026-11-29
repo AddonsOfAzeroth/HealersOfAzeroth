@@ -28,10 +28,9 @@ B.PLATES = {
 	["12"] = { cols = 3, layout = { { 1, 2, 3 }, { 4, 5, 6 }, { 7, 8, 9 }, { 10, 11, 12 } } },
 	["6"] = { cols = 2, layout = { { 6, 1 }, { 5, 2 }, { 4, 3 } } },
 	["2"] = { cols = 1, layout = { { 1 }, { 2 } } },
-	-- Razer Tartarus: keys 01-05, 06-10, 11-15, 16-19 (as Razers of Azeroth lays it out)
-	tartarus = { cols = 5, layout = { { 1, 2, 3, 4, 5 }, { 6, 7, 8, 9, 10 }, { 11, 12, 13, 14, 15 }, { 16, 17, 18, 19 } } },
+	-- (the Razer Tartarus is not a plate: Razers of Azeroth gives it its own bar and keys)
 }
-B.PLATE_ORDER = { "none", "12", "6", "2", "tartarus" }
+B.PLATE_ORDER = { "none", "12", "6", "2" }
 
 -- Keysets: the WoW key each Synapse button sends. "standard" is Synapse's
 -- default (1..9, 0, -, =), "numpad" is Num1..Num9, Num0, Num-, Num+; "learned"

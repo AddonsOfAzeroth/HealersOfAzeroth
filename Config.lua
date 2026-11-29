@@ -74,7 +74,7 @@ function C.BuildClicks(p)
 			if InCombatLockdown() or not SetCVar then return HoA:Print(L["Not in combat: try again after the fight."]) end
 			SetCVar("enableMouseoverCast", v and "1" or "0")
 		end)
-	p:Choice(L["Razer device"], { { "none", L["None: keys 1 to 5"] }, { "12", L["Naga: 12 keys (3 wide, 4 high)"] }, { "6", L["Naga: 6 keys (2 wide, 3 high)"] }, { "2", L["Naga: 2 keys (mouse 4 and 5)"] }, { "tartarus", L["Tartarus: 19 keys"] } },
+	p:Choice(L["Razer device"], { { "none", L["None: keys 1 to 5"] }, { "12", L["Naga: 12 keys (3 wide, 4 high)"] }, { "6", L["Naga: 6 keys (2 wide, 3 high)"] }, { "2", L["Naga: 2 keys (mouse 4 and 5)"] } },
 		function() return B:Plate() end, function(v) B:SetPlate(v) end)
 	-- the keys the Synapse buttons send; learned keys come from Razers of Azeroth
 	local keysets = { { "standard", L["Standard: 1 to ="] }, { "numpad", L["Numpad: Num1 to Num+"] } }
