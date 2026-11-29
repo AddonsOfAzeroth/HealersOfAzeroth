@@ -134,6 +134,8 @@ for k, v in pairs({
 	["Hover everywhere: other frames, nameplates and characters too"] = "Overal hoveren: ook andere frames, naambalkjes en personages",
 	["Your hover keys also cast on any friendly player or NPC under the mouse: other add-ons' frames, Blizzard's frames, nameplates and the world. Over nothing friendly a key does what it did before."] = "Je hover-toetsen casten ook op elke vriendelijke speler of NPC onder de muis: frames van andere add-ons, Blizzards frames, naambalkjes en de wereld. Op niets vriendelijks doet een toets wat hij vroeger deed.",
 	["Only friendly targets (always on): a harmful spell is never cast this way."] = "Alleen vriendelijke doelen (altijd aan): zo wordt nooit een schadelijke spell gecast.",
+	["Action bar keys too: cast on the frame under the mouse (Mouseover Cast)"] = "Ook actiebalktoetsen: casten op het kader onder de muis (Mouseover Cast)",
+	["The game's own option (Options > Combat). A heal from a normal bar key goes to the frame, nameplate or character under the mouse; over nothing, to your target. Works on Blizzard's bars, Casters of Azeroth's bars and ElvUI."] = "De eigen optie van het spel (Opties > Gevecht). Een heal van een gewone balktoets gaat naar het kader, naamplaatje of personage onder de muis; boven niets naar je doelwit. Werkt met Blizzards balken, de balken van Casters of Azeroth en ElvUI.",
 	["Hover everywhere is off."] = "Overal hoveren staat uit.",
 	["Hover everywhere: %d keys."] = "Overal hoveren: %d toetsen.",
 	["left alone"] = "niet overgenomen",

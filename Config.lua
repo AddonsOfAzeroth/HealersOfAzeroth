@@ -67,6 +67,13 @@ function C.BuildClicks(p)
 	p:Check(L["Hover everywhere: other frames, nameplates and characters too"], L["Your hover keys also cast on any friendly player or NPC under the mouse: other add-ons' frames, Blizzard's frames, nameplates and the world. Over nothing friendly a key does what it did before."],
 		function() return HoA.char.hoverEverywhere ~= false end, function(v) HoA.char.hoverEverywhere = v HoA:Fire("BINDINGS") end)
 	p:Note(L["Only friendly targets (always on): a harmful spell is never cast this way."])
+	-- the game's own Mouseover Cast: also the normal action bar keys cast on the frame under the mouse
+	p:Check(L["Action bar keys too: cast on the frame under the mouse (Mouseover Cast)"], L["The game's own option (Options > Combat). A heal from a normal bar key goes to the frame, nameplate or character under the mouse; over nothing, to your target. Works on Blizzard's bars, Casters of Azeroth's bars and ElvUI."],
+		function() return GetCVarBool and GetCVarBool("enableMouseoverCast") and true or false end,
+		function(v)
+			if InCombatLockdown() or not SetCVar then return HoA:Print(L["Not in combat: try again after the fight."]) end
+			SetCVar("enableMouseoverCast", v and "1" or "0")
+		end)
 	p:Choice(L["Razer Naga side plate"], { { "none", L["None: keys 1 to 5"] }, { "12", L["12 keys (3 wide, 4 high)"] }, { "6", L["6 keys (2 wide, 3 high)"] }, { "2", L["2 keys: mouse 4 and 5"] } },
 		function() return B:Plate() end, function(v) B:SetPlate(v) end)
 	-- the keys the Synapse buttons send; learned keys come from Nagas of Azeroth
