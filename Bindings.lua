@@ -28,8 +28,10 @@ B.PLATES = {
 	["12"] = { cols = 3, layout = { { 1, 2, 3 }, { 4, 5, 6 }, { 7, 8, 9 }, { 10, 11, 12 } } },
 	["6"] = { cols = 2, layout = { { 6, 1 }, { 5, 2 }, { 4, 3 } } },
 	["2"] = { cols = 1, layout = { { 1 }, { 2 } } },
+	-- Razer Tartarus: keys 01-05, 06-10, 11-15, 16-19 (as Razers of Azeroth lays it out)
+	tartarus = { cols = 5, layout = { { 1, 2, 3, 4, 5 }, { 6, 7, 8, 9, 10 }, { 11, 12, 13, 14, 15 }, { 16, 17, 18, 19 } } },
 }
-B.PLATE_ORDER = { "none", "12", "6", "2" }
+B.PLATE_ORDER = { "none", "12", "6", "2", "tartarus" }
 
 -- Keysets: the WoW key each Synapse button sends. "standard" is Synapse's
 -- default (1..9, 0, -, =), "numpad" is Num1..Num9, Num0, Num-, Num+; "learned"
@@ -42,6 +44,10 @@ B.KEYSETS = {
 }
 B.KEYSET_ORDER = { "standard", "numpad" } -- "learned" is pushed by Nagas of Azeroth
 local MOUSE_PLATE = { "BUTTON4", "BUTTON5" }
+-- Tartarus: the 19 keys as Razers of Azeroth sets them (numpad, the other numpad
+-- keys and F13-F16; Shift + numpad never reaches WoW with NumLock on)
+B.TARTARUS_KEYS = { "NUMPAD1", "NUMPAD2", "NUMPAD3", "NUMPAD4", "NUMPAD5", "NUMPAD6", "NUMPAD7", "NUMPAD8", "NUMPAD9",
+	"NUMPAD0", "NUMPADMINUS", "NUMPADPLUS", "NUMPADMULTIPLY", "NUMPADDIVIDE", "NUMPADDECIMAL", "F13", "F14", "F15", "F16" }
 
 -- Hover spells are stored per button number, so a button keeps its spell
 -- whatever key it sends: "b3" is button 3 of the 12 or 6 plate (and key 3 of
@@ -50,7 +56,8 @@ local MOUSE_PLATE = { "BUTTON4", "BUTTON5" }
 -- "=" b12, BUTTON4 m1, BUTTON5 m2.
 B.ID_OF_KEY = { ["0"] = "b10", ["-"] = "b11", ["="] = "b12", BUTTON4 = "m1", BUTTON5 = "m2" }
 for n = 1, 9 do B.ID_OF_KEY[tostring(n)] = "b" .. n end
-B.ALL_IDS = { "b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8", "b9", "b10", "b11", "b12", "m1", "m2" }
+B.ALL_IDS = { "b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8", "b9", "b10", "b11", "b12", "m1", "m2",
+	"b13", "b14", "b15", "b16", "b17", "b18", "b19" } -- b13..b19: the Tartarus
 
 for key, p in pairs(B.PLATES) do
 	p.buttons = {} -- button numbers in grid order (top left to bottom right)
@@ -58,13 +65,13 @@ for key, p in pairs(B.PLATES) do
 	for _, row in ipairs(p.layout) do
 		for _, n in ipairs(row) do
 			p.buttons[#p.buttons + 1] = n
-			p.keys[#p.keys + 1] = key == "2" and MOUSE_PLATE[n] or B.KEYSETS.standard[n]
+			p.keys[#p.keys + 1] = key == "2" and MOUSE_PLATE[n] or key == "tartarus" and B.TARTARUS_KEYS[n] or B.KEYSETS.standard[n]
 		end
 	end
 end
 -- every standard key any plate uses (for the class defaults)
 B.ALL_KEYS = { "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-", "=", "BUTTON4", "BUTTON5" }
-B.MAX_HOVER = 12 -- virtual buttons hover1..hover12 (one per key on the biggest plate)
+B.MAX_HOVER = 19 -- virtual buttons hover1..hover19 (one per key on the biggest device, the Tartarus)
 
 -- your class buff (the missing-buff mark; Alt + middle click gives it)
 B.CLASS_BUFF = {
@@ -205,6 +212,7 @@ function B:KeyOf(plate, keyset, n)
 		return type(k) == "string" and k ~= "" and k or false
 	end
 	if plate == "2" then return MOUSE_PLATE[n] or false end
+	if plate == "tartarus" then return self.TARTARUS_KEYS[n] or false end
 	return (self.KEYSETS[keyset] or self.KEYSETS.standard)[n] or false
 end
 
@@ -508,7 +516,7 @@ function B:Set(key, value)
 	HoA:Fire("BINDINGS")
 end
 
--- choose a plate: "none", "12", "6" or "2" (the frames follow out of combat)
+-- choose a plate: "none", "12", "6", "2" or "tartarus" (the frames follow out of combat)
 function B:SetPlate(plate)
 	if not self.PLATES[plate] then return end
 	HoA.char.naga = type(HoA.char.naga) == "table" and HoA.char.naga or {}
@@ -530,7 +538,7 @@ function B:SetKeyset(keyset, learned)
 		for plate, keys in pairs(learned) do
 			if self.PLATES[plate] and plate ~= "none" and type(keys) == "table" then
 				copy[plate] = {}
-				for i = 1, 12 do
+				for i = 1, self.MAX_HOVER do
 					if type(keys[i]) == "string" and keys[i] ~= "" then copy[plate][i] = keys[i] end
 				end
 			end
