@@ -13,9 +13,9 @@ Group frames you heal by clicking, like HealBot and Clique, for WoW Forever, by 
 - **Pets next to their owner**: a narrow column on the right of each frame (1/5) with that player's pet's health as an upright bar (draining top to bottom); empty and dark without a pet, so nothing changes size in combat. Your clicks and hover keys work on it, it follows its owner when the order changes, and the preview shows it too. Setting "Pets next to their owner" (on); off gives the player the whole frame. A member who joins in combat gets the column after the fight.
 - **Solo, party, raid**: your own frame when alone (to try your clicks), the party, or the whole raid in columns.
 - Movable and bigger with the corner grip.
+- **UI scale**: follows the one UI scale of all Addons of Azeroth, like ElvUI's: the slider "UI scale (all Addons of Azeroth)" in Casters of Azeroth (General, 60%-150%); without Casters, the same choice on this add-on's own settings page. Windows stay where they are when the scale changes. Frames you cast from rescale only after combat.
 
 Every heal is your click on Blizzard's own secure buttons: nothing is cast by itself. Clicks change out of combat.
-- **UI scale**: follows the one UI scale of all Addons of Azeroth, like ElvUI's: the slider "UI scale (all Addons of Azeroth)" in Casters of Azeroth (General, 60%-150%); without Casters, the same choice on this add-on's own settings page. Windows stay where they are when the scale changes. Frames you cast from rescale only after combat.
 
 ## Commands
 
