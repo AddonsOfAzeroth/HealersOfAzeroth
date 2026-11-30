@@ -14,6 +14,7 @@ local accountDefaults = {
 	language = "auto",
 	font = "roboto",
 	fontOutline = false,
+	uiScale = 1, -- used when Casters of Azeroth is not loaded
 }
 local charDefaults = {
 	enabled = true,

@@ -32,6 +32,13 @@ function C.BuildFrames(p)
 	p:Choice(L["Order"], { { "role", L["By role: tanks, healers, damage"] }, { "group", L["By raid group"] }, { "class", L["By class"] }, { "name", L["By name"] } },
 		function() return HoA.Frames:SortMode() end, function(v) HoA.char.sortBy = v HoA:Fire("SETTINGS", "frames") end)
 	p:Check(L["Order button above the frames"], L["Click: next order (also in combat)."], opt("sortButton"))
+	if S:ScaleFromCasters() then
+		p:Note(L["UI scale (all Addons of Azeroth)"] .. ": " .. L["Set in Casters of Azeroth (General)"])
+	else
+		p:Choice(L["UI scale (all Addons of Azeroth)"], S:ScaleChoices(S:UIScale()), function() return S:UIScale() end,
+			function(v) HoA.db.uiScale = v HoA:Fire("SETTINGS", "scale") end)
+		p:Note(L["Like ElvUI's UI scale: every window and bar of our add-ons follows it."])
+	end
 	p:Gap()
 	p:Note(L["See, move and resize the frames with made-up members:"])
 	p:Button(L["Simulate party"], function() HoA.Frames:Simulate("party") end, 160)
