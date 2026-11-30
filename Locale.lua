@@ -93,6 +93,8 @@ for k, v in pairs({
 	["Mark when your class buff is missing"] = "Teken als je class-buff ontbreekt",
 	["Alt + middle click gives it."] = "Alt + middenklik geeft hem.",
 	["Mana bar for healers"] = "Manabalk voor healers",
+	["Pets next to their owner"] = "Huisdieren naast hun baasje",
+	["A narrow column at the right of the owner's frame (1/5) with the pet's health, top to bottom. Your clicks and hover keys work on it."] = "Een smalle kolom rechts in het kader van het baasje (1/5) met de gezondheid van het huisdier, van boven naar onder. Je klikken en hover-toetsen werken erop.",
 	["A dispel icon shows on the right of a frame when you can remove something."] = "Rechts op een frame verschijnt een dispel-icoon als jij iets kan wegnemen.",
 	["Open the click editor"] = "Klikken-editor openen",
 	["Drag spells from your spellbook onto the slots, or press Record and click a spell the way you want to cast it."] = "Sleep spells uit je spellboek op de vakjes, of druk op Opnemen en klik een spell zoals je hem wil casten.",

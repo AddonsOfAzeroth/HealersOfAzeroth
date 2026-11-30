@@ -131,6 +131,127 @@ local function decorate(b)
 	b.mana:Hide()
 end
 
+
+---------------------------------------------------------------------------
+-- Pets: a narrow column at the right of their owner's frame (1/5 of it) with
+-- the pet's health as a vertical bar. It is a secure button of its own that
+-- takes the owner's unit plus "pet" (Blizzard's "useparent-unit"), so it
+-- follows the owner when the order changes, also in combat, and your clicks
+-- and hover keys work on it as on the owner. The column stays (empty and
+-- dark) when there is no pet: nothing has to change size in combat.
+---------------------------------------------------------------------------
+local PET_PART = 0.2
+
+local function petsOn() return cfg().pets ~= false end
+F.PetsOn = petsOn
+
+-- the pet's unit of an owner's unit: player -> pet, party2 -> partypet2, raid7 -> raidpet7
+function F.PetUnit(u)
+	if type(u) ~= "string" then return end
+	if u == "player" then return "pet" end
+	local kind, n = u:match("^(%a+)(%d+)$")
+	if kind == "party" or kind == "raid" then return kind .. "pet" .. n end
+end
+
+local function petWidth(w) return math.max(6, math.floor((w or 0) * PET_PART + 0.5)) end
+F.PetWidth = petWidth
+
+-- the vertical health bar on a pet column (a secure pet button or a preview frame)
+local function decoratePet(p)
+	if p.hoaPet then return end
+	p.hoaPet = true
+	S:Backdrop(p, 0.9)
+	local bar = CreateFrame("StatusBar", nil, p)
+	bar:SetStatusBarTexture(S.flat)
+	if bar.SetOrientation then bar:SetOrientation("VERTICAL") end
+	bar:SetPoint("TOPLEFT", 1, -1)
+	bar:SetPoint("BOTTOMRIGHT", -1, 1)
+	local bg = bar:CreateTexture(nil, "BACKGROUND")
+	bg:SetAllPoints()
+	bg:SetColorTexture(0.06, 0.06, 0.08, 0.9)
+	p.bar = bar
+end
+F.DecoratePet = decoratePet
+
+-- make room for the column on the owner (our own regions only: any time, also in combat)
+local function layoutOwner(b, w)
+	if not b.hp then return end -- not drawn yet (decorate comes first)
+	local inset = petsOn() and (petWidth(w) + 1) or 1
+	if b.hoaInset == inset then return end
+	b.hoaInset = inset
+	b.hp:ClearAllPoints()
+	b.hp:SetPoint("TOPLEFT", 1, -1)
+	b.hp:SetPoint("BOTTOMRIGHT", -inset, 1)
+	b.name:ClearAllPoints()
+	b.name:SetPoint("TOPLEFT", 4, -3)
+	b.name:SetPoint("TOPRIGHT", -(inset + 3), -3)
+	b.info:ClearAllPoints()
+	b.info:SetPoint("BOTTOMRIGHT", -(inset + 3), 3)
+	b.buff:ClearAllPoints()
+	b.buff:SetPoint("TOPRIGHT", -(inset + 2), -3)
+	b.dispel:ClearAllPoints()
+	b.dispel:SetPoint("RIGHT", -(inset + 2), 0)
+	b.aggro:ClearAllPoints()
+	b.aggro:SetPoint("TOPLEFT", 1, -1)
+	b.aggro:SetPoint("TOPRIGHT", -inset, -1)
+	b.mana:ClearAllPoints()
+	b.mana:SetPoint("BOTTOMLEFT", 1, 1)
+	b.mana:SetPoint("BOTTOMRIGHT", -inset, 1)
+end
+F.LayoutOwner = layoutOwner
+
+-- the pet's health on its column
+function F:UpdatePet(b)
+	local p = b.petBtn
+	if not (p and p.bar) then return end
+	local pu = F.PetUnit(b:GetAttribute("unit"))
+	if pu and UnitExists(pu) then
+		local max, cur = UnitHealthMax(pu), UnitHealth(pu)
+		pcall(p.bar.SetMinMaxValues, p.bar, 0, max)
+		pcall(p.bar.SetValue, p.bar, cur)
+		if Safe(UnitIsDeadOrGhost(pu), false) then p.bar:SetStatusBarColor(0.3, 0.3, 0.3)
+		else p.bar:SetStatusBarColor(0.35, 0.8, 0.45) end
+		p.bar:Show()
+		self.petOwner[pu] = b
+	else
+		p.bar:Hide()
+	end
+end
+
+-- the pet column of a member: made and placed out of combat
+function F:Pet(b, w)
+	if InCombatLockdown() then return end
+	local p = b.petBtn
+	if not p then
+		p = CreateFrame("Button", nil, b, "SecureUnitButtonTemplate,BackdropTemplate")
+		p:SetAttribute("useparent-unit", true)
+		p:SetAttribute("unitsuffix", "pet")
+		p:RegisterForClicks("AnyUp")
+		p:SetFrameLevel(b:GetFrameLevel() + 5)
+		decoratePet(p)
+		p:HookScript("OnEnter", function(self)
+			local pu = F.PetUnit(b:GetAttribute("unit"))
+			if pu and UnitExists(pu) and not (cfg().hoverTooltip and cfg().hoverKeys) then
+				GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+				GameTooltip:SetUnit(pu)
+				GameTooltip:Show()
+			end
+		end)
+		p:HookScript("OnLeave", function(self) if GameTooltip:GetOwner() == self then GameTooltip:Hide() end end)
+		b.petBtn = p
+	end
+	p:ClearAllPoints()
+	p:SetPoint("TOPRIGHT", b, "TOPRIGHT", 0, 0)
+	p:SetPoint("BOTTOMRIGHT", b, "BOTTOMRIGHT", 0, 0)
+	p:SetWidth(petWidth(w or b:GetWidth()))
+	-- the same clicks and hover keys as the owner
+	HoA.Bindings:Apply(p)
+	p:SetAttribute("hoaHover", cfg().hoverKeys and true or nil)
+	p:SetAttribute("hoaKeys", HoA.Bindings:HoverKeyList())
+	F:WrapHover(p)
+	p:SetShown(petsOn())
+end
+
 -- your own short buffs on someone (HoTs, shields), with their time
 local function hots(b, unit)
 	local n = 0
@@ -296,6 +417,8 @@ function F:Update(b)
 	missingBuff(b, unit)
 	mana(b, unit)
 	F:Range(b, unit)
+	layoutOwner(b, b:GetWidth())
+	F:UpdatePet(b)
 	F:QueueNeed()
 end
 
@@ -338,6 +461,7 @@ end
 ---------------------------------------------------------------------------
 local byUnit = {}
 F.byUnit = byUnit
+F.petOwner = {} -- pet unit -> its owner's button
 
 function F:Members()
 	local out = {}
@@ -356,6 +480,7 @@ end
 -- every member: decorate, bindings (out of combat), map unit -> button
 function F:Scan()
 	wipe(byUnit)
+	wipe(F.petOwner)
 	for _, b in ipairs(self:Members()) do
 		decorate(b)
 		-- all mouse buttons (not available inside the secure setup snippet)
@@ -368,8 +493,14 @@ function F:Scan()
 			b.hoaBound = true
 		end
 		F:WrapHover(b)
+		if not b.petBtn then F:Pet(b) end
 		local u = b:GetAttribute("unit")
-		if u then byUnit[u] = b F:Update(b) end
+		if u then
+			byUnit[u] = b
+			local pu = F.PetUnit(u)
+			if pu then F.petOwner[pu] = b end
+			F:Update(b)
+		end
 	end
 end
 
@@ -479,6 +610,9 @@ function F:Configure()
 		b:SetAttribute("hoaKeys", HoA.Bindings:HoverKeyList())
 		b.hoaBound = true
 		F:WrapHover(b)
+		F:Pet(b, w)
+		b.hoaInset = nil
+		layoutOwner(b, w)
 	end
 	-- when to show: always, only in a group, or in a group and solo in combat
 	if RegisterStateDriver and UnregisterStateDriver then
@@ -667,6 +801,8 @@ end
 
 F.preview = nil
 local pool = {}
+local PREVIEW_PET = 3 -- the one member with a pet in the preview
+F.previewPool = pool
 function F:Preview(mode)
 	if InCombatLockdown() then mode = nil end
 	self.preview = mode
@@ -720,6 +856,24 @@ function F:Preview(mode)
 		b.mana:SetMinMaxValues(0, 1)
 		b.mana:SetValue(o.mana or 0)
 		b.mana:SetShown(o.mana and cfg().healerMana and true or false)
+		-- pets: one member has one (a warlock's or hunter's), the others an empty column
+		if not b.petBtn then
+			b.petBtn = CreateFrame("Frame", nil, b, "BackdropTemplate")
+			decoratePet(b.petBtn)
+		end
+		local pp = b.petBtn
+		pp:ClearAllPoints()
+		pp:SetPoint("TOPRIGHT", b, "TOPRIGHT", 0, 0)
+		pp:SetPoint("BOTTOMRIGHT", b, "BOTTOMRIGHT", 0, 0)
+		pp:SetWidth(petWidth(w))
+		pp:SetShown(petsOn())
+		b.hoaInset = nil
+		layoutOwner(b, w)
+		local hasPet = petsOn() and i == PREVIEW_PET
+		pp.bar:SetMinMaxValues(0, 100)
+		pp.bar:SetValue(hasPet and 65 or 0)
+		pp.bar:SetStatusBarColor(0.35, 0.8, 0.45)
+		pp.bar:SetShown(hasPet and true or false)
 		b:SetAlpha(i % 11 == 0 and 0.45 or 1) -- one out of range
 		b:Show()
 	end
@@ -775,12 +929,15 @@ function F:OnEnable()
 	self:Build()
 	local ev = CreateFrame("Frame")
 	for _, e in ipairs({ "UNIT_HEALTH", "UNIT_MAXHEALTH", "UNIT_AURA", "UNIT_HEAL_PREDICTION", "UNIT_CONNECTION",
-		"UNIT_THREAT_SITUATION_UPDATE", "UNIT_NAME_UPDATE", "UNIT_POWER_UPDATE", "UNIT_MAXPOWER" }) do
+		"UNIT_THREAT_SITUATION_UPDATE", "UNIT_NAME_UPDATE", "UNIT_POWER_UPDATE", "UNIT_MAXPOWER", "UNIT_PET" }) do
 		pcall(ev.RegisterEvent, ev, e)
 	end
-	ev:SetScript("OnEvent", function(_, _, unit)
+	ev:SetScript("OnEvent", function(_, event, unit)
 		local b = unit and byUnit[unit]
-		if b then pcall(F.Update, F, b) end
+		if b then return pcall(F.Update, F, b) end
+		-- a pet's own health: its owner's column
+		local owner = unit and F.petOwner[unit]
+		if owner then pcall(F.UpdatePet, F, owner) end
 	end)
 	HoA:On("GROUP_ROSTER_UPDATE", function() C_Timer.After(0.2, function() pcall(F.Place, F) pcall(F.Scan, F) end) end)
 	HoA:On("PLAYER_ROLES_ASSIGNED", function() C_Timer.After(0.2, function() pcall(F.Scan, F) end) end)

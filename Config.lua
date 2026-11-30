@@ -57,6 +57,7 @@ function C.BuildShow(p)
 	p:Check(L["Gold edge on who needs a heal most"], nil, opt("nextHeal"))
 	p:Check(L["Mark when your class buff is missing"], L["Alt + middle click gives it."], opt("buffs"))
 	p:Check(L["Mana bar for healers"], nil, opt("healerMana"))
+	p:Check(L["Pets next to their owner"], L["A narrow column at the right of the owner's frame (1/5) with the pet's health, top to bottom. Your clicks and hover keys work on it."], opt("pets"))
 	p:Note(L["A dispel icon shows on the right of a frame when you can remove something."])
 end
 

@@ -33,6 +33,7 @@ local charDefaults = {
 	nextHeal = true,      -- a gold edge on who needs a heal most
 	buffs = true,         -- a small mark when someone misses your class buff
 	healerMana = true,    -- a thin mana bar for healers (and you)
+	pets = true,          -- pets: a narrow column at the right of their owner's frame
 	roleIcons = true,     -- a shield (tank) or cross (healer) before the name
 	roleDamage = false,   -- also a sword for damage dealers
 	raidMarks = true,     -- Blizzard's raid marks (skull, star, ...) on the frames
