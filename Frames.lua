@@ -404,7 +404,8 @@ function F:Update(b)
 	-- a debuff you can dispel: the border takes its colour
 	local dc, icon = dispellable(unit)
 	if dc then b:SetBackdropBorderColor(dc[1], dc[2], dc[3], 1) else b:SetBackdropBorderColor(0, 0, 0, 1) end
-	if dc and (IsSecret(icon) or icon) then
+	-- (the buff and debuff rows of Auras.lua show it themselves when they are on)
+	if dc and (IsSecret(icon) or icon) and not (HoA.Auras and HoA.Auras:Active() and b.hoaAuras) then
 		pcall(b.dispel.SetTexture, b.dispel, icon) -- also when the icon is hidden in combat
 		b.dispel:Show()
 	else
@@ -414,6 +415,7 @@ function F:Update(b)
 	local threat = UnitThreatSituation and Safe(UnitThreatSituation(unit), 0) or 0
 	b.aggro:SetShown(type(threat) == "number" and threat >= 2)
 	hots(b, unit)
+	if HoA.Auras then pcall(HoA.Auras.Update, HoA.Auras, b, unit) end
 	missingBuff(b, unit)
 	mana(b, unit)
 	F:Range(b, unit)
@@ -494,6 +496,7 @@ function F:Scan()
 		end
 		F:WrapHover(b)
 		if not b.petBtn then F:Pet(b) end
+		if HoA.Auras and not InCombatLockdown() then pcall(HoA.Auras.Attach, HoA.Auras, b) end
 		local u = b:GetAttribute("unit")
 		if u then
 			byUnit[u] = b
@@ -613,6 +616,7 @@ function F:Configure()
 		F:Pet(b, w)
 		b.hoaInset = nil
 		layoutOwner(b, w)
+		if HoA.Auras then pcall(HoA.Auras.Attach, HoA.Auras, b, w, hh) end
 	end
 	-- when to show: always, only in a group, or in a group and solo in combat
 	if RegisterStateDriver and UnregisterStateDriver then

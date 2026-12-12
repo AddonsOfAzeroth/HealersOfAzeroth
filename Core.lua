@@ -32,6 +32,12 @@ local charDefaults = {
 	hots = true,          -- your own HoTs and shields as small icons with their time
 	nextHeal = true,      -- a gold edge on who needs a heal most
 	buffs = true,         -- a small mark when someone misses your class buff
+	buffPanel = true,     -- the buff panel in a group: who misses what, and a button that buffs the next one
+	auras = true,         -- buffs and debuffs on the frames (Auras.lua)
+	auraClicks = true,    -- a click on a debuff you can dispel dispels it; on your class buff casts it again
+	auraBuffs = true,     -- also the buffs (your class buffs and the others)
+	auraRaidBuffs = false, -- other people's buffs in a raid too (small frames)
+	auraTooltips = true,  -- a tooltip over each icon (your hover keys pause over an icon)
 	healerMana = true,    -- a thin mana bar for healers (and you)
 	pets = true,          -- pets: a narrow column at the right of their owner's frame
 	roleIcons = true,     -- a shield (tank) or cross (healer) before the name
@@ -200,11 +206,13 @@ SlashCmdList.HEALERSOFAZEROTH = function(msg)
 		HoA.Editor:Toggle()
 	elseif msg == "hover" then
 		HoA.Everywhere:Report()
+	elseif msg == "buffs" then
+		HoA.Buffs:Toggle()
 	elseif msg == "toggle" then
 		HoA.char.enabled = not HoA.char.enabled
 		HoA:Fire("SETTINGS", "frames")
 	else
-		HoA:Print(L["/hoa: settings. /hoa clicks: edit your clicks. /hoa test: simulate party, raid, off. /hoa sort: next order. /hoa hover: which hover keys cast everywhere. /hoa toggle: frames on/off. /hoa unlock: move and resize."])
+		HoA:Print(L["/hoa: settings. /hoa clicks: edit your clicks. /hoa test: simulate party, raid, off. /hoa sort: next order. /hoa hover: which hover keys cast everywhere. /hoa buffs: buff panel on/off. /hoa toggle: frames on/off. /hoa unlock: move and resize."])
 	end
 end
 

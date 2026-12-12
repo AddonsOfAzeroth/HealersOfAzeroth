@@ -59,6 +59,13 @@ function C.BuildShow(p)
 	p:Check(L["Mana bar for healers"], nil, opt("healerMana"))
 	p:Check(L["Pets next to their owner"], L["A narrow column at the right of the owner's frame (1/5) with the pet's health, top to bottom. Your clicks and hover keys work on it."], opt("pets"))
 	p:Note(L["A dispel icon shows on the right of a frame when you can remove something."])
+	p:Header(L["Buffs and debuffs"])
+	p:Check(L["Buff panel in a group"], L["Who misses which class buff, and a button: each click buffs the next one who misses yours (the group version when 3 or more in a group miss it). Not in combat. Move it with /hoa unlock."], opt("buffPanel"))
+	p:Check(L["Buffs and debuffs on the frames"], L["Right: debuffs, the ones you can dispel first, in their colour. Bottom: your class buffs and the others. Also in combat."], opt("auras"))
+	p:Check(L["Click a debuff to dispel it, a buff of yours to cast it again"], L["Works in combat, with every click and modifier. Elsewhere on the frame your clicks heal as before."], opt("auraClicks"))
+	p:Check(L["Also show buffs"], nil, opt("auraBuffs"))
+	p:Check(L["Other people's buffs in a raid too"], L["Raid frames are small: off shows only debuffs and your class buffs there."], opt("auraRaidBuffs"))
+	p:Check(L["Tooltip over each icon"], L["Your hover keys pause while the mouse is on an icon. Takes effect after /reload."], opt("auraTooltips"))
 end
 
 function C.BuildClicks(p)
