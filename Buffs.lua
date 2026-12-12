@@ -206,7 +206,8 @@ end
 
 local function wanted()
 	if not cfg().buffPanel then return false end
-	return (IsInGroup and IsInGroup()) or HoA.Buffs.preview
+	-- also while you place the frames (Simulate party/raid, /hoa unlock)
+	return (IsInGroup and IsInGroup()) or (HoA.Frames and HoA.Frames.preview) or not HoA:FramesLocked()
 end
 
 -- out of combat only: auras readable, the secure button may change
