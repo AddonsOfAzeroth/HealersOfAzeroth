@@ -26,6 +26,7 @@ Every heal is your click on Blizzard's own secure buttons: nothing is cast by it
 - `/hoa buffs`: buff panel on or off
 - `/hoa toggle`: frames on or off
 - `/hoa unlock` / `/hoa lock`: move and resize
+- `/azeroth unlock` / `/azeroth lock`: without Casters of Azeroth, unlock or lock the frames of all Addons of Azeroth at once (the unlock above does the same then). Not in combat, not saved: after `/reload` everything is locked again. With Casters loaded, Casters' own lock applies, and `/azeroth unlock` unlocks that one.
 
 ---
 
